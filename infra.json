@@ -1,0 +1,18 @@
+{
+  "components": {
+    "site-bucket": {
+      "type": "S3Bucket",
+      "public": true,
+      "website": {
+        "indexDocument": "index.html",
+        "errorDocument": "index.html"
+      }
+    },
+    "site-cdn": {
+      "type": "CloudFront",
+      "origin": "site-bucket",
+      "defaultRootObject": "index.html",
+      "priceClass": "PriceClass_100"
+    }
+  }
+}
